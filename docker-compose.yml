@@ -28,8 +28,8 @@ services:
         check_tables: true
         invidious_companion:
           - private_url: "http://companion:8282/companion"
-        invidious_companion_key: "26fe691835623f2b"
-        hmac_key: "417add5f54eaffd0c5eeda72c7be2f5a"
+        invidious_companion_key: "${INVIDIOUS_COMPANION_KEY}"
+        hmac_key: "${INVIDIOUS_HMAC_KEY}"
     healthcheck:
       test: wget -nv --tries=1 --spider http://127.0.0.1:3000/api/v1/stats || exit 1
       interval: 30s
@@ -39,7 +39,7 @@ services:
   companion:
     image: quay.io/invidious/invidious-companion:latest
     environment:
-      - SERVER_SECRET_KEY=26fe691835623f2b
+      - SERVER_SECRET_KEY=${INVIDIOUS_COMPANION_KEY}
     restart: unless-stopped
     cap_drop:
       - ALL
